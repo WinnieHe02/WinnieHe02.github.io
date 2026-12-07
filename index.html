@@ -174,6 +174,47 @@ footer { padding-block: 20px 40px; color: var(--muted); font-size: 13px; }
 .next a { text-decoration: none; }
 .next .label { display: block; }
 .next b { font-family: var(--display); font-weight: 400; font-size: 28px; color: var(--case); }
+a.dv { display: block; background: var(--surface); border-top: 3px solid var(--accent); padding: 20px; text-decoration: none; }
+a.dv:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a.dv .dgo { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.deliv a.dv b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; margin: 4px 0 6px; }
+.deliv a.dv p { margin: 0; color: var(--muted); font-size: 15px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; max-width: 980px; }
+.stat { background: var(--surface); padding: 18px 20px; border-top: 3px solid var(--accent); }
+.stat .n { font-family: var(--display); font-size: 48px; line-height: 1; color: var(--accent); }
+.stat p { margin: 8px 0 0; font-size: 15px; color: var(--muted); max-width: none; }
+.stat.low .n { color: var(--rose); } .stat.low { border-top-color: var(--rose); }
+.lik { display: grid; gap: 14px; max-width: 820px; margin: 8px 0 10px; }
+.lik-row { display: grid; grid-template-columns: 1fr; gap: 6px 16px; align-items: center; }
+@media (min-width: 720px) { .lik-row { grid-template-columns: 280px 1fr 52px; } }
+.lik-q { font-size: 15.5px; line-height: 1.35; }
+.lik-bar { display: flex; height: 26px; background: var(--surface); min-width: 0; }
+.lik-bar span { display: flex; align-items: center; justify-content: center; font: 500 12px var(--mono); color: var(--fg); min-width: 0; overflow: hidden; }
+.lik-bar .s0 { background: color-mix(in srgb, var(--rose) 45%, var(--surface)); }
+.lik-bar .s1 { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+.lik-bar .s2 { background: color-mix(in srgb, var(--accent) 38%, var(--surface)); }
+.lik-bar .s3 { background: color-mix(in srgb, var(--accent) 70%, var(--surface)); }
+.lik-bar .s4 { background: var(--accent); color: var(--bg); }
+.lik-pct { font: 500 15px var(--mono); text-align: right; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 6px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.src { font-size: 13px; color: var(--muted); margin-top: 6px !important; }
+.bars { display: grid; gap: 10px; max-width: 820px; margin: 8px 0 10px; }
+.bars .row { display: grid; grid-template-columns: 1fr; gap: 4px 16px; align-items: center; }
+@media (min-width: 720px) { .bars .row { grid-template-columns: 280px 1fr; } }
+.bars .track { background: var(--surface); height: 26px; }
+.bars .fill { height: 100%; background: var(--accent); display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font: 500 12px var(--mono); color: var(--bg); }
+.bars .fill.dim { background: color-mix(in srgb, var(--accent) 45%, var(--surface)); color: var(--fg); }
+.flow { list-style: none; padding: 0; margin: 6px 0 0; max-width: 820px; border-top: 1px solid var(--line); }
+.flow li { display: grid; grid-template-columns: 1fr; gap: 4px 20px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+@media (min-width: 720px) { .flow li { grid-template-columns: 120px 1fr; } }
+.flow .t { font: 500 13px var(--mono); color: var(--accent); padding-top: 3px; }
+.flow b { font-weight: 600; }
+.flow p { margin: 4px 0 0; color: var(--muted); font-size: 15.5px; }
+.credit { display: inline-block; font: 500 12px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 3px 8px; margin-bottom: 14px; }
+.slides { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 720px) { .slides { grid-template-columns: 1fr 1fr; } }
+.slides .spread { box-shadow: 0 0 0 1px var(--line); }
 .more { display: inline-block; margin-top: 4px; font-weight: 500; color: var(--case); }
 </style>
 </head>
@@ -225,9 +266,9 @@ footer { padding-block: 20px 40px; color: var(--muted); font-size: 13px; }
         <span class="ld-main">
           <span class="label">Teaching and Learning Lab Practicum · Harvard GSE</span>
           <span class="ld-title">Redesigning a Week on Online Learning</span>
-          <span class="ld-sub">Rebuilding a course week that students found isolating and overloaded, and delivering it to this semester's cohort.</span>
+          <span class="ld-sub">Rebuilding a course week that students found isolating and overloaded, delivering it to this semester's cohort, and evaluating what worked.</span>
         </span>
-        <span class="ld-side"><span class="status">● In progress · Fall 2026</span><span class="go">View project →</span></span>
+        <span class="ld-side"><span class="status">● Completed · Fall 2026</span><span class="go">View project →</span></span>
       </a>
     </div>
   </section>
@@ -273,20 +314,22 @@ footer { padding-block: 20px 40px; color: var(--muted); font-size: 13px; }
       <div>
         <span class="label">Learning Design · T127 Teaching and Learning Lab Practicum</span>
         <h2 style="margin-top:12px">Redesigning a Week on Online Learning</h2>
-        <p class="lede">Rebuilding a course week that past students found isolating and overloaded, then delivering it to this semester's cohort.</p>
+        <p class="lede">Rebuilding a course week that past students found isolating and overloaded, delivering it to this semester's cohort, and evaluating what worked.</p>
       </div>
       <dl class="meta">
         <div><dt>Partner</dt><dd>Bill Wisser, Director, HGSE Teaching and Learning Lab</dd></div>
-        <div><dt>Status</dt><dd>In progress, Fall 2026</dd></div>
+        <div><dt>Team</dt><dd>Winnie He, with Maeghan Grady</dd></div>
+        <div><dt>Status</dt><dd>Completed, Fall 2026</dd></div>
         <div><dt>My focus</dt><dd>Learning design and user research</dd></div>
         <div><dt>Frameworks</dt><dd>Backward design, Community of Inquiry</dd></div>
+        <div><dt>Evaluation</dt><dd>Post-class survey (n = 12), instructor observation, team debrief</dd></div>
       </dl>
     </div>
 
     <div class="deliv" aria-label="Capstone components">
-      <div><span class="label">Capstone product</span><b>Coming December</b><p>The redesigned week as delivered to students.</p></div>
-      <div><span class="label">Written analysis</span><b>Coming December</b><p>Audience, outcomes, design process, theory, and assessment plan.</p></div>
-      <div><span class="label">Gallery walk</span><b>Coming December</b><p>A short public presentation of the work.</p></div>
+      <a class="dv" href="#t127-week"><span class="label">Capstone product</span><b>The redesigned week</b><p>Canvas pre-work and an in-person session, as delivered on October 29.</p><span class="dgo">View →</span></a>
+      <a class="dv" href="#t127-findings"><span class="label">Evaluation report</span><b>What students told us</b><p>Survey results against the three learning objectives, community, and workload.</p><span class="dgo">View →</span></a>
+      <a class="dv" href="#t127-gallery"><span class="label">Gallery walk</span><b>The presentation slides</b><p>Problem, process, product, and what we learned. Presented with Maeghan Grady.</p><span class="dgo">View →</span></a>
     </div>
 
     <section class="chapter">
@@ -369,10 +412,34 @@ footer { padding-block: 20px 40px; color: var(--muted); font-size: 13px; }
       </div>
     </section>
 
-    <section class="chapter">
-      <h3>Next</h3>
+    <section class="chapter" id="gallery">
+      <h3>Gallery walk</h3>
       <div class="body">
-        <p>The redesigned week went live on Canvas in late October and the in-person session ran on October 29. We're now evaluating it against the two original pain points, community and workload, alongside the three learning objectives. This page will be updated with the product, the written analysis, and results.</p>
+        <span class="credit">Presented by Maeghan Grady &amp; Winnie He</span>
+        <p>The slides we shared with classmates at the T127 capstone gallery walk: the problem, our process, the redesigned week, and what the evaluation told us. Click any slide to enlarge it.</p>
+        <div class="slides">
+          <button class="spread" type="button" aria-label="Enlarge slide 1"><img src="t127-slide-01.webp" alt="Title slide: From Online Learner to Online Designer, T127 Course Redesign, presented by Maeghan Grady and Winnie He" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 2"><img src="t127-slide-02.webp" alt="Design problem: the previous fully online week, past student feedback, and the design challenge" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 3"><img src="t127-slide-03.webp" alt="Project timeline: discovery, design, develop, deliver" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 4"><img src="t127-slide-04.webp" alt="The redesigned Week 9 page on Canvas" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 5"><img src="t127-slide-05.webp" alt="Student feedback: effectiveness ratings for the three learning objectives" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 6"><img src="t127-slide-06.webp" alt="Most helpful activity, and why the redesign lagged" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 7"><img src="t127-slide-07.webp" alt="Agreement with the four community and reflection statements" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 8"><img src="t127-slide-08.webp" alt="How the survey findings shape the spring design" loading="lazy" width="1920" height="1080"></button>
+          <button class="spread" type="button" aria-label="Enlarge slide 9"><img src="t127-slide-09.webp" alt="Thank you slide" loading="lazy" width="1920" height="1080"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>Results</h3>
+      <div class="body">
+        <p>The new format did what it was built to do. 83% of students felt they were learning in community with classmates, and 11 of 12 said the workload was about right, the two pain points that started the project. The link between pre-work and class did not hold: analysis was the lowest-rated objective (58%), only 17% strongly agreed that class made good use of the pre-work, and nothing checked whether the pre-work was done.</p>
+        <p>Those findings became the Spring 2027 design: a short readiness check in Canvas, a longer and more focused redesign activity built on the faculty course map that Teaching and Learning Lab designers actually use, and structured share-outs between groups.</p>
+        <div class="post-cards" style="margin-top:20px">
+          <a class="post-card" href="#t127-findings"><span class="label">Evaluation report</span><span class="pc-title">Week 9 evaluation findings</span><span class="pc-go">Read →</span></a>
+          <a class="post-card" href="#t127-week"><span class="label">Capstone product</span><span class="pc-title">The redesigned week</span><span class="pc-go">View →</span></a>
+        </div>
       </div>
     </section>
 
@@ -493,10 +560,214 @@ footer { padding-block: 20px 40px; color: var(--muted); font-size: 13px; }
   </div>
 </article>
 
+<!-- T127 PRODUCT: THE REDESIGNED WEEK -->
+<article class="project ld" data-view="t127-week" hidden>
+  <div class="wrap">
+    <a class="back" href="#t127">← Back to the T127 project</a>
+    <div class="p-head">
+      <div>
+        <span class="label">T127 · Capstone product</span>
+        <h2 style="margin-top:12px">The Redesigned Week</h2>
+        <p class="lede">"Designing for Learning Online," rebuilt from a six-hour asynchronous week into focused pre-work and one class session spent designing together.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Delivered</dt><dd>Week 9, October 29, 2026</dd></div>
+        <div><dt>Format</dt><dd>Canvas pre-work plus an 85-minute in-person session</dd></div>
+        <div><dt>Team</dt><dd>Winnie He, with Maeghan Grady</dd></div>
+        <div><dt>My pieces</dt><dd>Course analysis worksheet, post-class evaluation survey</dd></div>
+      </dl>
+    </div>
 
+    <section class="chapter">
+      <h3>Throughlines</h3>
+      <div class="body">
+        <p class="quote">Learning design is about making choices. If you are designing for everyone, you are designing for no one.</p>
+        <p>Two ideas from the course anchor the week. Every activity was kept or cut by asking whether it served one of three objectives.</p>
+      </div>
+    </section>
 
+    <section class="chapter">
+      <h3>Learning objectives</h3>
+      <div class="body">
+        <ul class="flow">
+          <li><span class="t">Analyze</span><span>An online course from the perspective of its intended learners, drawing on students' own experiences as online learners.</span></li>
+          <li><span class="t">Evaluate</span><span>How an online course's format shapes its affordances and limitations, using the Community of Inquiry model and at least one other framework, such as backward design.</span></li>
+          <li><span class="t">Propose</span><span>And justify a redesign of an online course for a new context, grounding decisions in COI and other design frameworks.</span></li>
+        </ul>
+      </div>
+    </section>
 
+    <section class="chapter">
+      <h3>Before class</h3>
+      <div class="body">
+        <p>Released on Canvas on October 26, with email reminders.</p>
+        <ul class="flow">
+          <li><span class="t">Watch</span><span><b>Intro video with Bill Wisser</b><p>The challenges and affordances of online learning (flexibility, media, feeling disconnected, lack of constraints) and an overview of the Community of Inquiry model.</p></span></li>
+          <li><span class="t">Read</span><span><b>One priority reading on COI</b><p>Optional alternates: a COI interview podcast and readings on accessibility and on diversity and inclusion in online design.</p></span></li>
+          <li><span class="t">Consider</span><span><b>Three guiding questions</b><p>What makes a learning experience feel like a community? Whose needs do you start with? Where does flexibility expand access, and where does it leave learners with less structure?</p></span></li>
+          <li><span class="t">Analyze</span><span><b>One assigned online course, about 60 minutes</b><p>Each student was randomly assigned one of five courses (Duolingo Chess, Coursera's Building a Healthy Plate, Khan Academy World History, World Science U, HarvardX Early Childhood Development) and completed a course analysis worksheet: audience, learning objectives, assessment, and structure. Random assignment was deliberate: learning designers rarely choose their domain.</p></span></li>
+        </ul>
+      </div>
+    </section>
 
+    <section class="chapter">
+      <h3>In class, Oct 29</h3>
+      <div class="body">
+        <p>Students sat in table groups with classmates who had analyzed the same course.</p>
+        <ul class="flow">
+          <li><span class="t">1:35–1:55</span><span><b>Reflect on past online learning</b><p>Students recalled an online course they had taken, how it felt, and which design elements caused that, then compared experiences at their tables.</p></span></li>
+          <li><span class="t">1:55–2:05</span><span><b>Mini-lecture on constraints</b><p>Why frameworks matter online: with fewer natural constraints, frameworks like backward design supply them and recenter the learner.</p></span></li>
+          <li><span class="t">2:05–2:25</span><span><b>Online course analysis</b><p>Groups evaluated their assigned course with COI and backward design: what it gets right, what it lacks, and how assessment lines up with outcomes.</p></span></li>
+          <li><span class="t">2:25–2:55</span><span><b>Contextual redesign</b><p>Midway through, the instructor announced a context change. Each group drew a scenario card and redesigned their course for the new context while keeping it online.</p></span></li>
+          <li><span class="t">After</span><span><b>Evaluation survey</b><p>A short survey before students left: one effectiveness rating per learning objective, plus items on community, workload, pre-work time, and the most helpful activity.</p></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>What changed</h3>
+      <div class="body">
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Original week</th><th>Redesigned week</th></tr></thead>
+            <tbody>
+              <tr><td>Fully online and asynchronous</td><td>Online pre-work plus an in-person session</td></tr>
+              <tr><td>About six hours of tasks</td><td>About 1–2 hours of pre-work for most students</td></tr>
+              <tr><td>Group design activity scheduled by students on their own</td><td>Group work happens in class</td></tr>
+              <tr><td>Several layered activities, including a Jigsaw</td><td>Three objectives; activities that didn't serve them were cut</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The reasoning behind each change is in the <a href="#t127-audience">audience analysis</a>.</p>
+      </div>
+    </section>
+
+    <div class="next ld"><span></span><a href="#t127"><span class="label">Back to</span><b>Redesigning a Week on Online Learning →</b></a></div>
+  </div>
+</article>
+
+<!-- T127 EVALUATION FINDINGS -->
+<article class="project ld" data-view="t127-findings" hidden>
+  <div class="wrap">
+    <a class="back" href="#t127">← Back to the T127 project</a>
+    <div class="p-head">
+      <div>
+        <span class="label">T127 · Evaluation report · Fall 2026</span>
+        <h2 style="margin-top:12px">The Format Worked. The Pre-Work Link Did Not.</h2>
+        <p class="lede">What students and the instructor told us about the residential redesign of "Designing for Learning Online."</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Prepared by</dt><dd>Winnie He, with Maeghan Grady</dd></div>
+        <div><dt>Survey</dt><dd>Post-class survey, n = 12</dd></div>
+        <div><dt>Also drawn on</dt><dd>Instructor observation, team debrief (Nov 6)</dd></div>
+        <div><dt>Scale</dt><dd>Effective = 4 or 5 on a 5-point scale</dd></div>
+      </dl>
+    </div>
+
+    <section class="chapter">
+      <h3>At a glance</h3>
+      <div class="body">
+        <div class="stats">
+          <div class="stat"><span class="n">83%</span><p>felt they were learning in community with classmates</p></div>
+          <div class="stat"><span class="n">92%</span><p>said the week's workload was about right</p></div>
+          <div class="stat low"><span class="n">58%</span><p>rated the week effective for analysis, the lowest of the three objectives</p></div>
+          <div class="stat low"><span class="n">25%</span><p>named the redesign activity most helpful, the least of the three</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>Learning objectives</h3>
+      <div class="body">
+        <p>Analysis was the weakest objective. It began in the pre-work, and some students arrived without having done it.</p>
+        <div class="legend" aria-hidden="true"><span><i class="s1" style="background:color-mix(in srgb,var(--accent) 14%,var(--surface))"></i>Slightly</span><span><i style="background:color-mix(in srgb,var(--accent) 38%,var(--surface))"></i>Moderately</span><span><i style="background:color-mix(in srgb,var(--accent) 70%,var(--surface))"></i>Very</span><span><i style="background:var(--accent)"></i>Extremely effective</span></div>
+        <div class="lik">
+<div class="lik-row"><span class="lik-q">Analyze a course from the learners' perspective</span><div class="lik-bar" role="img" aria-label="Analyze a course from the learners' perspective: Moderately 5, Very 5, Extremely 2 (n = 12)"><span class="s2" style="flex:5">5</span><span class="s3" style="flex:5">5</span><span class="s4" style="flex:2">2</span></div><span class="lik-pct">58%</span></div>
+<div class="lik-row"><span class="lik-q">Evaluate a course using COI and other frameworks</span><div class="lik-bar" role="img" aria-label="Evaluate a course using COI and other frameworks: Slightly 1, Moderately 1, Very 6, Extremely 3 (n = 11)"><span class="s1" style="flex:1">1</span><span class="s2" style="flex:1">1</span><span class="s3" style="flex:6">6</span><span class="s4" style="flex:3">3</span></div><span class="lik-pct">82%</span></div>
+<div class="lik-row"><span class="lik-q">Propose and justify changes for a new context</span><div class="lik-bar" role="img" aria-label="Propose and justify changes for a new context: Moderately 2, Very 6, Extremely 3 (n = 11)"><span class="s2" style="flex:2">2</span><span class="s3" style="flex:6">6</span><span class="s4" style="flex:3">3</span></div><span class="lik-pct">82%</span></div>
+        </div>
+        <p class="src">Right column: very or extremely effective. No student chose "not effective." n = 12 for analyze, 11 for evaluate and propose.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>Most helpful activity</h3>
+      <div class="body">
+        <p>Students learned most from analyzing courses together. The redesign, which we had built the week around, came last.</p>
+        <div class="bars">
+          <div class="row"><span>Course analysis with my group</span><div class="track"><div class="fill" style="width:42%">5 · 42%</div></div></div>
+          <div class="row"><span>Reflecting on past online learning</span><div class="track"><div class="fill dim" style="width:33%">4 · 33%</div></div></div>
+          <div class="row"><span>Contextual redesign with my group</span><div class="track"><div class="fill dim" style="width:25%">3 · 25%</div></div></div>
+        </div>
+        <p>In open-ended comments, students said the redesign didn't have enough time and that the scenario carried too much context for a 20-minute group activity.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>Community</h3>
+      <div class="body">
+        <p>10 of 12 students agreed with every statement. The weakest item was the one connecting class back to the pre-work.</p>
+        <div class="legend" aria-hidden="true"><span><i style="background:color-mix(in srgb,var(--rose) 45%,var(--surface))"></i>Disagree</span><span><i style="background:color-mix(in srgb,var(--accent) 14%,var(--surface))"></i>Neutral</span><span><i style="background:color-mix(in srgb,var(--accent) 70%,var(--surface))"></i>Somewhat agree</span><span><i style="background:var(--accent)"></i>Strongly agree</span></div>
+        <div class="lik">
+<div class="lik-row"><span class="lik-q">I felt I was learning in community with classmates</span><div class="lik-bar" role="img" aria-label="I felt I was learning in community with classmates: Neutral 2, Somewhat agree 6, Strongly agree 4 (n = 12)"><span class="s1" style="flex:2">2</span><span class="s3" style="flex:6">6</span><span class="s4" style="flex:4">4</span></div><span class="lik-pct">33%</span></div>
+<div class="lik-row"><span class="lik-q">Reflecting on past online learning helped my design decisions</span><div class="lik-bar" role="img" aria-label="Reflecting on past online learning helped my design decisions: Disagree 1, Neutral 1, Somewhat agree 2, Strongly agree 8 (n = 12)"><span class="s0" style="flex:1">1</span><span class="s1" style="flex:1">1</span><span class="s3" style="flex:2">2</span><span class="s4" style="flex:8">8</span></div><span class="lik-pct">67%</span></div>
+<div class="lik-row"><span class="lik-q">Time as an online learner helped me understand learners</span><div class="lik-bar" role="img" aria-label="Time as an online learner helped me understand learners: Disagree 1, Neutral 1, Somewhat agree 5, Strongly agree 5 (n = 12)"><span class="s0" style="flex:1">1</span><span class="s1" style="flex:1">1</span><span class="s3" style="flex:5">5</span><span class="s4" style="flex:5">5</span></div><span class="lik-pct">42%</span></div>
+<div class="lik-row"><span class="lik-q">In-class activities made good use of the pre-class work</span><div class="lik-bar" role="img" aria-label="In-class activities made good use of the pre-class work: Disagree 1, Neutral 1, Somewhat agree 8, Strongly agree 2 (n = 12)"><span class="s0" style="flex:1">1</span><span class="s1" style="flex:1">1</span><span class="s3" style="flex:8">8</span><span class="s4" style="flex:2">2</span></div><span class="lik-pct">17%</span></div>
+        </div>
+        <p class="src">Right column: strongly agree. n = 12.</p>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>Workload and pre-work</h3>
+      <div class="body">
+        <div class="stats">
+          <div class="stat"><span class="n">11 / 12</span><p>said the workload was about right</p></div>
+          <div class="stat"><span class="n">7 / 12</span><p>spent 1–2 hours on pre-work; 4 spent 2–4 hours</p></div>
+          <div class="stat low"><span class="n">17%</span><p>strongly agreed class made good use of the pre-work</p></div>
+        </div>
+        <p style="margin-top:20px">What got in the way:</p>
+        <ul>
+          <li>Nothing checked that the pre-work was done.</li>
+          <li>The worksheet felt restrictive in class.</li>
+          <li>The Duolingo Chess assignment didn't say which levels to compare, so students missed how the course adapts across levels.</li>
+          <li>One group had only two members.</li>
+        </ul>
+        <p>The rushed feeling came from how class time was split, not from the total workload.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="recs">
+      <h3>Spring 2027</h3>
+      <div class="body">
+        <span class="credit">Recommendations · with Maeghan Grady</span>
+        <p>Our proposed changes for the next run of the week. Each one traces back to a finding.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>What we found</th><th>Spring design update</th></tr></thead>
+            <tbody>
+              <tr><td>Analysis rated lowest (58%); no check on pre-work</td><td>A Class Readiness Check in Canvas: which course you were assigned, and whether you finished the pre-work</td></tr>
+              <tr><td>Redesign felt rushed and over-detailed</td><td>A 40-minute redesign of one shared T127 week, using the faculty course map Teaching and Learning Lab designers use with faculty</td></tr>
+              <tr><td>Students wanted to hear other groups</td><td>A structured share-out after course analysis</td></tr>
+              <tr><td>Online affordances were never named</td><td>Course analysis focused on COI and the affordances of the online format</td></tr>
+              <tr><td>Reflection was the most strongly valued item (67%)</td><td>Open question: move it into the pre-work, or let it replace the mini-lecture on constraints</td></tr>
+              <tr><td>One group of two; unclear Duolingo Chess level</td><td>Four course groups instead of five</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter">
+      <h3>Limits</h3>
+      <div class="body">
+        <p>The sample is small. Ratings show perceived learning, not demonstrated learning. The survey didn't record which course each student analyzed, so we can't compare results across the five courses.</p>
+      </div>
+    </section>
+
+    <div class="next ld"><span></span><a href="#t127"><span class="label">Back to</span><b>Redesigning a Week on Online Learning →</b></a></div>
+  </div>
+</article>
 
 </main>
 
@@ -517,9 +788,13 @@ footer { padding-block: 20px 40px; color: var(--muted); font-size: 13px; }
   const views = document.querySelectorAll('[data-view]');
   function show() {
     const id = (location.hash || '#home').slice(1);
-    const target = document.querySelector('[data-view="' + id + '"]') ? id : 'home';
+    const jumps = { 't127-findings-recs': ['t127-findings', 'recs'], 't127-gallery': ['t127', 'gallery'] };
+    const anchor = jumps[id] ? jumps[id][1] : null;
+    const vid = jumps[id] ? jumps[id][0] : id;
+    const target = document.querySelector('[data-view="' + vid + '"]') ? vid : 'home';
     views.forEach(v => { v.hidden = v.dataset.view !== target; });
-    window.scrollTo(0, 0);
+    const a = anchor && document.getElementById(anchor);
+    if (a) a.scrollIntoView(); else window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', show);
   show();
